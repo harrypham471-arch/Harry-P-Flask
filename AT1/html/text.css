@@ -147,6 +147,82 @@ body {
     color: #fff8e7;
 }
 
+.anime-trailer-carousel {
+    overflow: hidden;
+    border: 2px solid #f8db88;
+    border-radius: 8px;
+    background-color: #252744;
+    box-shadow: 7px 7px 0 rgb(61 64 113 / 35%);
+}
+
+.anime-trailer-carousel .carousel-inner,
+.anime-trailer-carousel .carousel-item,
+.trailer-slide {
+    height: 360px;
+}
+
+.trailer-slide {
+    display: block;
+    position: relative;
+    color: #fff8e7;
+    text-decoration: none;
+}
+
+.trailer-slide::after {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    background: linear-gradient(to top, rgb(37 39 68 / 92%) 0, rgb(37 39 68 / 10%) 55%, transparent 100%);
+    content: "";
+    pointer-events: none;
+}
+
+.trailer-slide iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+}
+
+.trailer-caption {
+    position: absolute;
+    z-index: 2;
+    right: 72px;
+    bottom: 24px;
+    left: 72px;
+    text-align: center;
+    text-shadow: 0 2px 5px #252744;
+}
+
+.trailer-caption strong,
+.trailer-caption small {
+    display: block;
+}
+
+.trailer-caption strong {
+    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+    font-size: clamp(20px, 4vw, 32px);
+    font-style: italic;
+}
+
+.trailer-caption small {
+    margin-top: 4px;
+    color: #f8db88;
+    font-size: 16px;
+    font-weight: 800;
+    text-transform: uppercase;
+}
+
+.trailer-slide:hover,
+.trailer-slide:focus-visible {
+    color: #fff;
+}
+
+.trailer-slide:focus-visible {
+    outline: 3px solid #f8db88;
+    outline-offset: -6px;
+}
+
 .release-countdown .eyebrow,
 .release-countdown .section-title {
     color: #f8db88;
@@ -203,6 +279,121 @@ body {
     background-color: #3d4071;
     border-color: #3d4071;
     color: #f8db88;
+}
+
+.password-visibility-toggle {
+    border-color: #ced4da;
+    background-color: #fff;
+    color: #3d4071;
+}
+
+.password-visibility-toggle:hover,
+.password-visibility-toggle:focus-visible {
+    border-color: #3d4071;
+    background-color: #f8db88;
+    color: #3d4071;
+}
+
+.login-card {
+    border: 1px solid #3d4071;
+    border-radius: 6px;
+    background-color: #fff8e7;
+}
+
+.minigames-card {
+    max-width: 42rem;
+}
+
+.guess-who-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.guess-who-scores {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.guess-who-score {
+    border: 1px solid #3d4071;
+    border-radius: 6px;
+    background-color: #f8db88;
+    padding: 8px 12px;
+    font-size: 18px;
+}
+
+.guess-who-score strong {
+    font-size: 24px;
+    font-variant-numeric: tabular-nums;
+}
+
+.guess-who-progress {
+    color: #555;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.guess-who-answer {
+    border: 1px solid #3d4071;
+    border-radius: 6px;
+    background: linear-gradient(135deg, #fff8e7, #f8db88);
+    padding: 16px;
+}
+
+.guess-who-answer-image {
+    display: block;
+    width: min(180px, 60%);
+    height: auto;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    object-position: center;
+    margin: 0 auto 12px;
+    border: 2px solid rgb(255 255 255 / 70%);
+    border-radius: 6px;
+    box-shadow: 0 10px 24px rgb(0 0 0 / 38%);
+}
+
+.guess-who-clue {
+    min-height: 7rem;
+    border: 1px solid #3d4071;
+    border-radius: 6px;
+    background-color: #fff8e7;
+    color: #252744;
+    line-height: 1.7;
+    text-align: left;
+}
+
+.guess-who-redacted {
+    color: #7a2c83;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+}
+
+.guess-who-feedback {
+    min-height: 1.5em;
+    font-weight: 700;
+}
+
+.account-message {
+    border-radius: 6px;
+    padding: 10px 12px;
+}
+
+.account-message--error {
+    border: 1px solid #8a2c2c;
+    background-color: #f8e1df;
+    color: #6a1e1e;
+}
+
+.account-message--success {
+    border: 1px solid #486a25;
+    background-color: #e6f0e2;
+    color: #344e1c;
 }
 
 .eyebrow,
@@ -376,19 +567,70 @@ body {
 }
 
 .character-card p {
-    padding: 16px;
+    padding: 18px 16px;
+    border-top: 1px solid rgb(255 255 255 / 28%);
+    background: linear-gradient(135deg, rgb(255 255 255 / 10%), rgb(0 0 0 / 8%));
+    font-size: 15px;
+    line-height: 1.65;
+    letter-spacing: 0.01em;
+    text-shadow: 0 1px 2px rgb(0 0 0 / 55%), 0 0 10px rgb(255 255 255 / 12%);
+}
+
+.character-card p strong {
+    display: block;
+    margin-bottom: 5px;
+    color: #fff;
+    font-size: 16px;
+    text-shadow: 0 2px 3px rgb(0 0 0 / 65%), 0 0 12px rgb(255 255 255 / 20%);
 }
 
 .character-image {
     display: block;
-    width: min(240px, calc(100% - 32px));
+    width: min(220px, calc(100% - 32px));
     height: auto;
     aspect-ratio: 3 / 4;
     object-fit: cover;
     object-position: center;
     margin-left: auto;
     margin-right: auto;
-    margin-top: 8px;
+    margin-top: 14px;
+    margin-bottom: 14px;
+    border: 2px solid rgb(255 255 255 / 70%);
+    border-radius: 6px;
+    box-shadow: 0 10px 24px rgb(0 0 0 / 38%), 0 0 0 4px rgb(255 255 255 / 8%);
+}
+
+.wiki-panel[aria-labelledby$="-characters"] {
+    background:
+        linear-gradient(135deg, rgb(255 248 231 / 96%), rgb(248 219 136 / 96%)),
+        #f8db88;
+    box-shadow: 8px 8px 0 rgb(61 64 113 / 18%);
+}
+
+.wiki-panel[aria-labelledby$="-characters"] .character-card {
+    position: relative;
+    transition: transform 180ms ease, box-shadow 180ms ease, filter 180ms ease;
+}
+
+.wiki-panel[aria-labelledby$="-characters"] .character-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 24px rgb(37 39 68 / 35%);
+    filter: saturate(1.08);
+}
+
+.wiki-panel[aria-labelledby$="-characters"] .character-card summary {
+    border-bottom: 1px solid rgb(255 255 255 / 35%);
+    font-size: 21px;
+    line-height: 1.25;
+    text-shadow: 0 2px 3px rgb(0 0 0 / 55%), 0 0 12px rgb(255 255 255 / 18%);
+}
+
+.wiki-panel[aria-labelledby$="-characters"] .character-card[open] {
+    box-shadow: 0 14px 28px rgb(37 39 68 / 38%), 0 0 0 2px rgb(255 248 231 / 55%);
+}
+
+.wiki-panel[aria-labelledby$="-characters"] .character-card[open] .character-image {
+    transform: scale(1.015);
 }
 
 .part-card {
@@ -660,6 +902,18 @@ body {
 
     .wiki-nav {
         padding: 12px 16px;
+    }
+
+    .anime-trailer-carousel .carousel-inner,
+    .anime-trailer-carousel .carousel-item,
+    .trailer-slide {
+        height: 240px;
+    }
+
+    .trailer-caption {
+        right: 48px;
+        bottom: 18px;
+        left: 48px;
     }
 }
 
